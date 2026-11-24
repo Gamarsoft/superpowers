@@ -8,6 +8,7 @@ Read when choosing how to explore, comparing alternatives or refining the intera
 | --- | --- |
 | Substantial hierarchy, density, typography or screen composition | Rough sketches or [Paper](paper-workflow.md) structures comparing the unresolved composition choices, using actual content and established anchors. |
 | Interaction, focus, disclosure, scrolling or uncertain component behavior | Small focused slice in the actual app, isolated from live writes. |
+| Flutter reviewers need named starting states they can operate and replay | Reuse a suitable app preview. When a catalog makes those states easier to reach, expose the product widgets and theme as [Widgetbook use cases](https://docs.widgetbook.io/use-cases/overview). A spacing choice on an existing Paper board can stay there. |
 | Imagery or deliberate brand exploration | Assets or scoped visual references when requested or authorized. |
 | Known local defect with settled direction | Direct correction and relevant runtime verification. |
 | Current approved v2 target | Consume its exact packet in implementing-frontend-design. |
@@ -40,6 +41,10 @@ Before showing concepts, inspect missing information, invented controls, readabi
 Record the exact chosen file/version and scoped feedback. A combined choice names what is inherited from each source. Show material revisions before final approval. A concept choice authorizes building that direction; the concrete final design and required interaction evidence still need review.
 
 ## Actual-component and browser evidence
+
+When a decision must survive navigation, point each starting state at the same product flow. Give each run a resettable demo record shared by its screens. Try a value different from the seed, save, leave, and reopen that record through normal navigation. Record the value observed and how to repeat the run. Separate state links show individual appearances.
+
+Before handing over a preview, open the exact link or launch target the reviewer will use. Where Paper supplies the visual target, compare the rendered view with the board at matching content and width. Correct material differences and recheck, or mark fidelity pending. Record what the interaction tests and demo data establish on that surface.
 
 For interaction-dependent or component-sensitive visual decisions, build the smallest risk-resolving actual-component slice with working controls and representative data. A known unchanged component used within verified constraints does not need another experiment. No screenshot background with invisible click regions. For existing applications, use an isolated route, component preview or worktree with the actual stack, installed primitives and product styles. Keep exploration isolated from live writes. Record the checkout/dependency versions and reproducible setup needed to restore the prototype.
 
