@@ -88,6 +88,12 @@ After the header, include only cross-cutting information:
 - selected specialist profiles, if any;
 - whole-feature acceptance and the owner of its verification.
 
+When whole-feature acceptance benefits from a human observation or decision,
+name the role and the human judgment in that acceptance. Describe the remaining
+question, not a fixed trial script; `guided-uat`, when available, agrees the
+final scope with the person. Existing plans without this detail remain valid
+and need no new field or acceptance gate.
+
 Keep task-local detail in its task. Every global invariant must map to at least
 one task and a later verification lane; global prose alone is not coverage.
 

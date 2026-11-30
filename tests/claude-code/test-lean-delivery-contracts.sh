@@ -89,6 +89,29 @@ assert_count() {
   fi
 }
 
+assert_before() {
+  local file="$1" first="$2" second="$3" label="$4"
+  local first_line second_line
+  first_line="$(awk -v needle="$first" 'index($0, needle) { print NR; exit }' "$file")"
+  second_line="$(awk -v needle="$second" 'index($0, needle) { print NR; exit }' "$file")"
+  if [[ -n "$first_line" && -n "$second_line" && "$first_line" -lt "$second_line" ]]; then
+    pass "$label"
+  else
+    fail "$label"
+  fi
+}
+
+assert_menu_count() {
+  local file="$1" start="$2" end="$3" expected="$4" label="$5" actual
+  actual="$(awk -v start="$start" -v end="$end" '
+    index($0, end) { active=0 }
+    active && /^[0-9]+[.] / { count++ }
+    index($0, start) { active=1 }
+    END { print count+0 }
+  ' "$file")"
+  if [[ "$actual" = "$expected" ]]; then pass "$label"; else fail "$label"; fi
+}
+
 assert_contains "$WRITING" '**Spec:**' 'plan header carries the spec path'
 assert_contains "$WRITING" '**Spec revision:**' 'plan header carries the spec revision'
 assert_contains "$WRITING" '**Risk class:**' 'plan header carries risk class'
@@ -107,6 +130,8 @@ assert_contains "$WRITING" 'resolution updates the specification and plan' 'huma
 assert_contains "$WRITING" 'destructive or external authority' 'all protected decision classes route to the human'
 assert_contains "$WRITING" '## Readiness Record' 'readiness dispositions persist in the plan'
 assert_contains "$WRITING" 'Record every readiness finding' 'the complete readiness ruling survives compaction'
+assert_contains "$WRITING" 'role and the human judgment' 'plan acceptance names the useful human judgment and role'
+assert_contains "$WRITING" 'Existing plans without this detail remain valid' 'legacy plans need no new acceptance field'
 assert_contains "$DELIVERY_PLAN" '**First delivery boundary:**' 'self-hosting plan declares its first delivery boundary'
 assert_contains "$DELIVERY_PLAN" '**Spec revision:**' 'self-hosting plan records a separate spec revision'
 assert_contains "$DELIVERY_PLAN" '**Current worktree:**' 'self-hosting plan records its execution worktree'
@@ -188,6 +213,10 @@ assert_present "$REPORT_CONTRACT" 'shared execution-report contract exists'
 for field in 'Plan:' 'Spec:' 'Spec revision:' 'Final-evidence correction count:' 'Completed work' 'Focused verification' 'Integration verification' 'Controller rulings' 'Deviations' 'Follow-ups' 'Remaining risks' 'Decisions' 'Reviewer availability' 'Implementation HEAD:'; do
   assert_contains "$REPORT_CONTRACT" "$field" "execution report carries $field"
 done
+assert_contains "$REPORT_CONTRACT" 'Use `Remaining risks` or `Follow-ups`' 'both producers carry human uncertainty through existing sections'
+assert_contains "$REPORT_CONTRACT" 'relevant technical coverage' 'handoff distinguishes existing coverage from residual judgment'
+assert_contains "$REPORT_CONTRACT" 'role, entry point and test data' 'handoff can reuse known trial conditions'
+assert_contains "$REPORT_CONTRACT" 'does not block `ready-for-finishing`' 'optional UAT does not add a readiness gate'
 assert_absent "$REFINING" 'duplicate refining-plans skill is removed'
 assert_absent "$PLAN_FIXER_ROLE" 'plan-fixer role is removed'
 assert_absent "$PLAN_SIMULATOR_ROLE" 'plan-simulator role is removed'
@@ -259,6 +288,24 @@ assert_contains "$FINISHING" 'Merge, PR, and keep-as-is preserve the committed r
 assert_contains "$FINISHING" 'report-copy collision' 'finishing stops rather than overwriting evidence'
 assert_contains "$FINISHING" 'report-only finishing resume' 'finishing can resume after its report commit'
 assert_contains "$FINISHING" 'does not rerun the suite or create another report commit' 'finishing resume is idempotent'
+
+# Structural guards supplement the fresh handoff actors; they do not prove behavior.
+assert_contains "$FINISHING" '### Optional guided UAT handoff' 'finishing has a separate optional handoff'
+assert_before "$FINISHING" 'contains only `$REPORT_DEST`' '### Optional guided UAT handoff' 'UAT offer follows report-only proof'
+assert_before "$FINISHING" '### Optional guided UAT handoff' 'For a normal repo or named-branch worktree:' 'UAT offer stays outside the normal Git menu'
+assert_contains "$FINISHING" 'concrete human judgment remains' 'only a useful human question triggers the offer'
+assert_contains "$FINISHING" 'A legacy report may carry this information in prose' 'old report prose can inform the offer'
+assert_contains "$FINISHING" 'If `guided-uat` is unavailable' 'a fork without the personal skill keeps its Git choices'
+assert_contains "$FINISHING" 'already chosen a Git action' 'a direct Git choice bypasses the optional offer'
+assert_contains "$FINISHING" 'Choosing the offer is not scope agreement' 'handoff consent does not approve the UAT scope'
+assert_contains "$FINISHING" 'does not gate integration' 'human UAT is not a default integration gate'
+assert_contains "$FINISHING" 'Do not repeat an offer recorded as handled' 'resume does not duplicate a handled offer'
+assert_contains "$FINISHING" 'outside the worktree controlled by finishing' 'UAT notes stay outside the controlled worktree'
+assert_contains "$FINISHING" 'Revalidate Step 1 before resuming a Git action' 'post-UAT integration rechecks revision identity'
+assert_contains "$FINISHING" 'return to the producer for a refreshed handoff' 'changed implementation returns to its producer'
+assert_menu_count "$FINISHING" 'For a normal repo or named-branch worktree:' 'For detached HEAD:' 3 'named branches retain exactly three Git choices'
+assert_menu_count "$FINISHING" 'For detached HEAD:' 'Do not offer discard.' 2 'detached HEAD retains exactly two Git choices'
+assert_absent "$REPO_ROOT/skills/guided-uat/SKILL.md" 'personal guided-uat is not bundled in the fork'
 
 assert_contains "$README" 'ordinary work in compatible batches of at most three tasks' 'README describes bounded ordinary batches'
 assert_contains "$README" 'review-required work individually' 'README describes risk-scaled review cadence'

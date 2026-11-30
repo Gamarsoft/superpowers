@@ -149,6 +149,45 @@ Confirm before a local merge.
 
 ## Step 5: Present Options
 
+### Optional guided UAT handoff
+
+Only after Step 2's passing suite and report-only commit are proved (including a
+validated report-only resume), consider a targeted invitation. Use the report's
+`Remaining risks` or `Follow-ups` and relevant acceptance context to decide
+whether a concrete human judgment remains. A legacy report may carry this information in prose;
+no new UAT field is required. Step 1's identity requirements still apply.
+
+If `guided-uat` is unavailable, name a useful open human question if one exists
+and proceed with the usual Git menu. If no useful human question remains, the
+person has already chosen a Git action, or they defer the trial, proceed directly
+with the usual Git contract. An optional trial does not gate integration.
+
+When the skill is available and the question is useful, offer it in a separate
+paragraph, for example: “Would you like a guided trial of [human question] before
+choosing what to do with this branch? You can also choose a Git action now.”
+Then present the appropriate Git menu below as its own block with the same
+choices. Wait for the person's choice; give no trial steps in the invitation.
+Choosing the offer is not scope agreement: invoke `guided-uat` to propose the
+scope and wait for explicit agreement before any manipulation. A trial result
+or acceptance supplies no Git authorization.
+
+Record a handled offer's disposition (chosen, deferred, declined or completed),
+Implementation HEAD, report commit and resume point in the ignored plan
+workspace. Do not repeat an offer recorded as handled for that implementation;
+resume the chosen trial or the appropriate Git menu instead. Keep durable trial
+notes at an authorized location outside the worktree controlled by finishing,
+and link them from that record. If no durable location is available,
+provide a copyable chat checkpoint and state its limitation.
+
+Revalidate Step 1 before resuming a Git action after UAT or an interruption.
+An unchanged implementation plus its attested report-only commit reuses the
+suite evidence and resumes this step without another suite or report commit.
+If implementation changes during the trial, return to the producer for a refreshed handoff
+using Step 1's stale/dirty return contract; do not bless the new version from
+old technical evidence or human observations. Preserve observations on their
+original version; `guided-uat` proposes affected or uncertain journeys again
+and waits for fresh scope agreement. Then return to the appropriate Git menu.
+
 For a normal repo or named-branch worktree:
 
 ```text

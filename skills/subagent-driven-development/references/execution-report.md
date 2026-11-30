@@ -73,6 +73,14 @@ reviewed range; SDD requires complete applicable coverage before recording READY
 valid only for the honest no-subagent fallback; never describe controller
 self-review as independent review.
 
+Use `Remaining risks` or `Follow-ups` for a concrete question that still needs
+human judgment: the residual uncertainty, relevant technical coverage and any
+known role, entry point and test data that would help a trial. Reference existing
+preparation rather than inventing unavailable conditions. Older plans and
+reports need no dedicated UAT field; useful prose is sufficient. An optional
+trial does not block `ready-for-finishing` or create an unresolved `DECISION`.
+A genuinely blocking product decision still follows the existing decision path.
+
 Finishing appends the sole complete-suite evidence and durable report-copy
 metadata. Producers do not run the complete repository suite, copy this report
 into tracked documentation, or remove the ignored workspace.
