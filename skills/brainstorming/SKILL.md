@@ -98,6 +98,8 @@ fallback changes only role configuration; it never removes review coverage.
 
 ## UI-heavy work split
 
+Apply the user's shared delegation preference when an interface needs design work. For a requested interface critique, interface copy, or visual deliverable for the interface, use `collaborator:deleguer-design` to hand over the settled facts and requested result. Codex handles initial opinions about the screen or user journey, general writing, and business questions in the conversation. Carry the mission reference and any decisions into the follow-on.
+
 When frontend direction is required:
 
 - stay in brainstorming long enough to stabilize product behavior, flows, states, constraints, and first delivery boundary
@@ -252,6 +254,7 @@ Create a task for each of the following and complete them in order.
       - UX writing decisions, copy deck path or copy gaps, and prompt-visible-text requirements for UI concept generation
       - likely target stack and adapter candidates
       - reference-intent approval requirement for the later packet
+      - when the shared delegation preference applies to the interface work, the instruction to use `collaborator:deleguer-design`, with the task and any existing mission reference
     - Prepare the prompt as part of the neutral artifact set. Deliver it as the next-session bootstrap only after the neutral artifact review and user approval gate pass.
 
 15. **Run the neutral artifact review**

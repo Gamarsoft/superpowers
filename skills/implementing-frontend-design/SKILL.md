@@ -9,6 +9,10 @@ Translate the approved design into working UI and verify its runtime fidelity. W
 
 Read the shared [scoped design authority](../frontend-direction/references/design-source-priority.md). Business/technical/accessibility constraints and retained brand/shell still bind; the approved feature delta governs its hierarchy, composition and interactions. Old UI or DESIGN.md cannot silently replace that target.
 
+## Assign the visual implementation
+
+When the user's shared delegation preference applies, use `collaborator:deleguer-design` to hand Claude the exact approved target or bounded mechanical change, the granted visual files, the approved interface copy, states and tasks to exercise. Claude produces the visual change and its runtime evidence. Codex supplies the executable checks, keeps business rules and integration, and assigns the fresh visual review inside the active workflow.
+
 ## Inputs and scope
 
 | Input state | Action |

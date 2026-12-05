@@ -198,6 +198,8 @@ cadence, or cannot be verified coherently.
 
 Record the final ordered units and reasons in the ledger before dispatch.
 
+When the user's shared delegation preference applies to a unit that implements an interface design, use the Claude mission from `collaborator:deleguer-design` as its producer. Keep the existing unit and review cadence. Codex owns business constraints, tests and integration. For a mixed unit, name Claude's visual files and the Codex-owned work in the unit brief.
+
 ## Work-Unit Loop
 
 ### 1. Build the brief
@@ -219,6 +221,8 @@ tasks in this unit. Pass its path to `implementer-prompt.md` with:
 
 Do not paste the full plan, session history, or unrelated completed-task
 summaries. Record the agent identity and dispatch mode in the ledger.
+
+For a visual unit assigned to a Claude mission, record the mission identity, the authorized target and the received diff and runtime evidence in the existing unit record. Send that result through the existing review loop. A Codex implementer owns any remaining Codex work within scope.
 
 ### 2. Wait for the implementer
 
