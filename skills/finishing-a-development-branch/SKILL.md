@@ -45,8 +45,10 @@ even when the report says `READY` or `ready-for-finishing`. An open
 `CORRECT_OR_JUSTIFY`, other unresolved finding requiring action, incomplete
 applicable coverage, or incompatible evidence stops finishing before the suite
 or any report commit. Return to the producer with the evidence and existing
-count. For a justification, restore the original independent reviewer or
-leave validation blocked. A verified correction remains possible.
+count. For a finding from independent review, only the original reviewer can
+accept its justification. A verified correction remains possible if the reviewer
+is unavailable. In direct execution without agent tools, check the
+controller's documented self-review and the independent review result `NOT RUN`.
 
 Resolve commits rather than trusting text:
 

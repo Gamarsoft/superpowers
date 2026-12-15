@@ -57,8 +57,8 @@ Clarify interdependent items first. Then make verified in-scope corrections in c
 4. run focused and affected integration tests; and
 5. report the disposition, changed location, and evidence.
 
-Do not mix unrelated follow-ups into the same patch. If a fix exposes an
-architectural choice, return it as `DECISION` instead of improvising.
+Do not mix unrelated follow-ups into the same patch. Resolve architectural
+choices within the delegated mandate. Use `DECISION` for choices outside it.
 
 ## Communication
 

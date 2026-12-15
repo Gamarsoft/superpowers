@@ -281,6 +281,8 @@ assert_contains "$FINISHING" 'Malformed or unreachable handoffs stop without a p
 assert_contains "$FINISHING" 'Final-evidence correction count' 'finishing validates the explicit correction count'
 assert_contains "$FINISHING" 'review-method.md' 'finishing validates the producer result against the shared code-review method'
 assert_contains "$FINISHING" 'CORRECT_OR_JUSTIFY' 'an open architectural finding cannot pass finishing'
+assert_contains "$FINISHING" 'For a finding from independent review' 'finishing limits the original reviewer requirement to independent findings'
+assert_contains "$FINISHING" "controller's documented self-review" 'finishing can validate the direct route without an independent reviewer'
 assert_contains "$REPORT_CONTRACT" 'Only a validated, identity-bearing handoff can produce this marker.' 'shared return schema excludes unidentifiable handoffs'
 assert_contains "$REPORT_CONTRACT" 'from an independent review' 'the handoff distinguishes retained independent findings from direct self-review'
 assert_contains "$REVIEW_METHOD" 'self-review in direct execution without agent tools' 'direct self-review can justify its own finding when independence was unavailable'
