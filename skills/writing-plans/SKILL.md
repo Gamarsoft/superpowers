@@ -50,6 +50,12 @@ setup, scaffolding, configuration, and documentation into the task whose
 deliverable needs them. Split tasks only where downstream work could consume
 one result while its neighbor remains unfinished.
 
+When several current consumers must change together for the same rule, name
+its owner and deliver it with its first concrete use. Identify the dependent
+consumers. In the acceptance criteria, specify concrete inputs and explicit
+expected results for each consumer directly from the approved rule. Use any
+comparison between consumer outputs as an additional integration check.
+
 Chunks are optional readability groups, not review boundaries. Avoid more than
 ten tasks in one plan; split larger work along independently shippable product
 boundaries.
