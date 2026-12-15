@@ -51,6 +51,21 @@ and the finishing handoff remain the controller's responsibility.
 
 ## Controller Task Loop
 
+Before each task and at self-review, check producers and consumers, including
+accepted work. If a rule must change in step across tasks, compare the cost and
+consequences of keeping it dispersed with the cost and risk of changing it now.
+Decide before propagation. Reorder or reassign affected prior work directly when
+all consumers are known and the internal change is bounded, reversible, and
+verifiable with commitments and guarantees intact. Hold unresolved dependencies
+for protected choices. Continue independent work.
+
+For significant revisions, apply the
+[controller's plan-revision rules](../subagent-driven-development/SKILL.md#1-resolve-cross-unit-decisions-and-build-the-brief).
+Record the current plan revision, affected ownership and checks in the existing
+ledger. On resume, reconcile the mandate, report, commits and worktree. Preserve
+findings and correction counts, reuse valid evidence, replay invalidated checks,
+and invalidate stale handoffs.
+
 For each task in dependency order:
 
 1. Execute the task contract, not commentary or illustrative pseudocode.
@@ -59,7 +74,10 @@ For each task in dependency order:
 3. Run the task's focused verification and its stated integration contribution.
    Finishing alone runs the complete repository suite.
 4. Self-review the diff against its spec anchors, scope, errors, risk triggers,
-   and downstream consumers.
+   and downstream consumers. At the first consumer or cross-task integration,
+   or on evidence of a shared rule, competing owner, or bypassed decision,
+   check the precise usages and decision in this self-review. Keep the task
+   range distinct from earlier context and reference still-valid evidence.
 5. Dispose findings with the shared labels below, update the plan-scoped ledger,
    and commit the coherent task result. Record the exact commit and evidence.
 

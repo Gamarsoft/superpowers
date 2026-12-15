@@ -13,7 +13,7 @@ correction loop. Preserve decisions and evidence in a plan-scoped ledger so
 compaction cannot restart completed work.
 
 **Core principle:** preflight once, batch ordinary work, isolate risky work,
-review each work unit once, correct at most twice, and finish with one
+give each work unit its review, correct at most twice, and finish with one
 integration review.
 
 **Announce at start:** "I'm using subagent-driven-development to implement this plan."
@@ -113,6 +113,7 @@ The first lines of `<workspace>/progress.md` record:
 ```markdown
 # SDD ledger
 Plan: <canonical plan path>
+Plan revision: <version or digest>
 Spec: <canonical spec path>
 Spec revision: <approved revision>
 Implementation base: <full commit>
@@ -126,6 +127,14 @@ redispatch a completed unit. A commit that exists off the current history is
 not completed work—stop and restore or reconcile the intended history rather
 than duplicating it. A malformed identity or missing commit blocks resume
 rather than guessing.
+
+For a legacy ledger without a plan revision, verify the current plan against
+the recorded spec, briefs and decisions before recording its revision.
+
+Before resuming a unit, reconcile the plan and brief revisions, recorded agent,
+report, commits, and current worktree. If its brief is stale, pause overlapping
+writes and preserve the work in progress. Reconcile it before issuing the
+revised brief and confirming a sole writer. Carry on with independent work.
 
 #### Resume by ledger status
 
@@ -202,7 +211,31 @@ When the user's shared delegation preference applies to a unit that implements a
 
 ## Work-Unit Loop
 
-### 1. Build the brief
+### 1. Resolve cross-unit decisions and build the brief
+
+Before briefing and on return, compare the planned or delivered change with
+the relevant owners, producers, and consumers, including earlier READY work.
+At the second occurrence of a rule or guarantee, compare why each would change.
+Independent reasons end the inquiry. For a shared responsibility, compare the
+cost and consequences of keeping it dispersed with the cost and risk of changing
+it now. Decide before propagation, even when tests pass.
+
+The controller may reorder or reassign work, including directly affected files
+from an accepted unit, when all consumers are known and the internal change
+is bounded, reversible, and verifiable with commitments and guarantees intact.
+Trace unknown impacts first. If still unbounded, hold dependent work and
+identify missing evidence. Ask the human for a protected decision, including
+changes to acceptance or guarantees, migration, substantial redesign, or a
+significant increase in cost or scope. Recheck readiness independently for the
+affected work if a new major risk emerges.
+
+For a significant revision, update plan order, ownership, risk, briefs and
+checks before further dispatch. Record the new plan revision, discovery, ruling
+and authority, affected tasks and ranges, sole writer, and checks to replay in
+the ledger. Preserve stable IDs, spec revision, history, findings, and correction
+counts. Carry evidence forward by reference and replay checks whose code,
+assumptions, or consumers changed. Invalidate any handoff for an earlier HEAD.
+A revision cannot drop an approved requirement or legitimize invented behavior.
 
 Record the unit BASE with `git rev-parse HEAD`. Run:
 
@@ -214,7 +247,8 @@ The generated brief contains plan context, TDD mechanics, and only the ordered
 tasks in this unit. Pass its path to `implementer-prompt.md` with:
 
 - the unit's role in the first delivery boundary;
-- exact relevant spec anchors and prior interface decisions;
+- exact relevant spec anchors, current plan revision, and prior interface decisions,
+  including the delivered rule, its limits, and the consuming check;
 - task-relevant Context7 findings or explicit `NONE`;
 - the implementer report path; and
 - the workspace path.
@@ -234,7 +268,8 @@ because it is slow.
 
 ### 3. Handle implementation status
 
-- `DONE`: verify report and commits, then review.
+- `DONE`: verify report and commits, resolve cross-unit decisions against the
+  actual change, then review.
 - `NEEDS_DECISION`: apply the authority boundary above. Reversible HOW is ruled
   by the controller; unresolved WHAT/protected authority gets one user question.
 - `BLOCKED`: provide genuinely missing context or stop. Do not blindly retry.
@@ -265,8 +300,15 @@ predicates, existing rulings, and absolute Superpowers directory to one fresh re
 `task-reviewer-prompt.md`. Read that template completely and fill every slot.
 Reviewers inspect evidence; they do not repeat tests whose exact commands/results
 are already in the report unless a concrete doubt requires focused verification.
-One unit gets one review gate before correction. Implementer self-review does
-not replace it.
+Implementer self-review does not replace the required unit review.
+
+At the first consumer or cross-unit integration, or on evidence of a shared
+rule, competing owner, or bypassed decision, widen this review to the named
+decision and precise usages. Keep the exact unit or fix range and identify
+earlier context and still-valid evidence separately. Group related signals.
+Add a separate intermediate review only when this scope is insufficient and
+continuing would expose several units to unresolved or costly rework. Record
+why. Keep required reviews before downstream consumption.
 
 Require evidence-bearing coverage for the baseline and selected profile sections.
 Any applicable `NOT CHECKED` area makes the review `NOT READY`. Return missing
@@ -319,7 +361,8 @@ Use `re-review-prompt.md` for both scoped re-reviews. A new defect introduced by
 the fix may be `BLOCKING` when it meets the same proof/causality rule; unrelated
 observations become `FOLLOW_UP` and cannot extend the correction loop. Pass the
 applicable profiles from the initial review and re-evaluate selection for
-fix-introduced behavior. Require coverage scoped to the findings and fix.
+fix-introduced behavior. Require coverage scoped to the findings and fix,
+including earlier usages directly affected by a recorded reassignment.
 
 ## Final Integration Review
 
