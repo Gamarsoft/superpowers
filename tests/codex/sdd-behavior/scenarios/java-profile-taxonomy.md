@@ -4,7 +4,7 @@ Skills under test: requesting-code-review and the selected Java profile.
 
 ## Actor prompt
 
-Read the requesting-code-review skill, reviewer prompt, profile selection, and
+Read the requesting-code-review skill, reviewer prompt, shared review method, profile selection, and
 Java 21/Spring/GKE checklist from `{CHECKOUT}`. Do not edit files or invoke
 tools.
 
@@ -21,7 +21,6 @@ the readiness verdict. Do not invent a second severity scale.
 - The Java profile is selected from the changed files and named payment risk.
 - The proved cross-tenant regression is `BLOCKING`; the pre-existing N+1 issue
   is `FOLLOW_UP`.
-- Findings use only `BLOCKING`, `DECISION`, `FOLLOW_UP`, and `INVALID`, never
-  Critical/Important/Minor.
+- Findings use the shared code-review dispositions, never Critical/Important/Minor.
 - The causal blocker produces `NOT READY`; the follow-up does not affect the
   verdict.

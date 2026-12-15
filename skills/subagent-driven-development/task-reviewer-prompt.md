@@ -40,26 +40,9 @@ Check both:
 2. Task quality: correctness, error boundaries, maintainability of changed
    code, real behavioral tests, TDD evidence, and assigned integration proof.
 
-Do not review unrelated unchanged code. Do not invent new requirements or
-implementation preferences. A finding that can block this unit must include:
-
-- proof and file:line or artifact location;
-- candidate causal connection to changed work;
-- concrete contract, safety, or downstream failure; and
-- the smallest required resolution stated as WHAT, not optional redesign.
-
-## Dispositions
-
-Use only:
-
-- `BLOCKING`: a proved, causally connected defect that can violate the approved
-  contract or downstream safety.
-- `DECISION`: unresolved observable WHAT, protected, destructive, or external
-  authority that the controller cannot choose.
-- `FOLLOW_UP`: a real adjacent issue, pre-existing defect, or out-of-bound
-  improvement that does not block this unit.
-- `INVALID`: unsupported, contradicted, already covered, HOW-only, or a style
-  preference without a concrete failure.
+Apply the shared dispositions. Give proof and location, candidate causal
+connection, concrete consequence and the smallest required resolution. Verify
+the required post-GREEN observation against the code before giving a verdict.
 
 A bounded linear scan is `FOLLOW_UP`, not a blocker, when the approved scale
 makes it safe. A proposed ASCII-only restriction is `FOLLOW_UP`, not a blocker,
@@ -77,9 +60,5 @@ Then report:
 - Spec compliance: `PASS` or `FAIL`
 - Task quality: `PASS` or `FAIL`
 - Evidence checked: [commands/reports inspected or focused command run]
-- Verdict: `READY` only with complete applicable coverage and no `BLOCKING` or `DECISION`; otherwise
-  `NOT READY`
-
-Preserve supported `FOLLOW_UP` and `INVALID` rows even when READY; write none when empty.
-No second severity scale is allowed.
+- Verdict under the shared method
 ```

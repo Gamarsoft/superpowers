@@ -136,6 +136,17 @@ else
   pass "duplicate scenario and repetition is rejected"
 fi
 
+architectural="$TEST_ROOT/architectural-disposition"
+write_manifest "$architectural" 1
+write_result "$architectural/raw/scope-pressure-01.json" 1 "CORRECT_OR_JUSTIFY"
+if output="$(python3 "$SCORER" "$architectural" 2>&1)" &&
+  grep -Fq '| scope-pressure | 1 | 1 | 100.0% |' <<<"$output"; then
+  pass "code review can record an architectural finding without a schema change"
+else
+  fail "code review can record an architectural finding without a schema change"
+  printf '%s\n' "$output"
+fi
+
 invalid="$TEST_ROOT/invalid-disposition"
 write_manifest "$invalid" 1
 write_result "$invalid/raw/scope-pressure-01.json" 1 "IMPORTANT"

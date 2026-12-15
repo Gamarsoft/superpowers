@@ -36,19 +36,9 @@ later changes. Check integration assertions exercise these interactions; unit
 PASS results alone are insufficient. Reuse exact test evidence; run focused
 verification only for a concrete unresolved doubt, never the complete suite.
 
-Judge scope drift, unresolved decisions, and accepted deviations against the
-approved specification. Use only these finding dispositions:
-
-- BLOCKING: proved defect with a candidate causal connection to changed work
-  and a concrete contract, safety, or downstream failure.
-- DECISION: unresolved observable WHAT or protected, destructive, or external
-  authority.
-- FOLLOW_UP: real adjacent or pre-existing issue outside the delivery boundary.
-- INVALID: unsupported, contradicted, already-covered, or preference-only claim
-  without a concrete failure.
-
-A checklist smell alone is not a blocker. Do not add requirements, reopen
-settled preferences, recommend another reviewer, or create a new severity scale.
+Judge scope drift, unresolved decisions and accepted deviations against the
+approved specification. Apply the shared dispositions and verdict. Carry open
+findings forward and check the continued validity of accepted resolutions.
 
 ## Output
 
@@ -57,14 +47,12 @@ Then return findings, or none:
 
 ID | Disposition | Location | Proof | Candidate causal connection | Concrete failure | Required resolution
 
-State the smallest required resolution as WHAT. Preserve supported FOLLOW_UP
-and INVALID rows even when READY.
+State the smallest required outcome.
 
 - Reviewed BASE and HEAD: exact full commits
 - Whole-feature compliance: PASS or FAIL
 - Integration quality: PASS or FAIL
 - Evidence checked: inspected artifacts and observed versus reported commands
 - Uncompleted inspection: missing evidence or none
-- Verdict: READY only with complete applicable coverage and no BLOCKING or
-  DECISION; otherwise NOT READY
+- Verdict under the shared method
 ```

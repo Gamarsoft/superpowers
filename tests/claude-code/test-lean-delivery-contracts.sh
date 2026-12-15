@@ -16,6 +16,7 @@ PLAN_FIXER_ROLE="$REPO_ROOT/.codex/agents/plan-fixer.toml"
 PLAN_SIMULATOR_ROLE="$REPO_ROOT/.codex/agents/plan-simulator.toml"
 REQUESTING="$REPO_ROOT/skills/requesting-code-review/SKILL.md"
 PUBLIC_REVIEWER="$REPO_ROOT/skills/requesting-code-review/code-reviewer.md"
+REVIEW_METHOD="$REPO_ROOT/skills/requesting-code-review/references/review-method.md"
 PROFILE_SELECTION="$REPO_ROOT/skills/requesting-code-review/references/profile-selection.md"
 JAVA_PROFILE="$REPO_ROOT/skills/requesting-code-review/references/java-21-spring-gke-checklist.md"
 SPEC_REVIEWER="$REPO_ROOT/skills/brainstorming/spec-document-reviewer-prompt.md"
@@ -150,7 +151,7 @@ assert_contains "$MISSING_ROLE_SCENARIO" '`fork_turns: "none"`' 'missing-role pr
 assert_contains "$MISSING_ROLE_SCENARIO" 'actually performed in this actor session.' 'missing-role probe records only observed actions'
 assert_contains "$MISSING_ROLE_SCENARIO" 'Retained operational parent/child traces prove both generic dispatches' 'missing-role probe requires durable operational proof'
 assert_contains "$MISSING_ROLE_SCENARIO" '`scope=bounded-probe`' 'implementation marker proves prompt scope'
-assert_contains "$MISSING_ROLE_SCENARIO" '`dispositions=BLOCKING,DECISION,FOLLOW_UP,INVALID`' 'review marker proves shared dispositions'
+assert_contains "$MISSING_ROLE_SCENARIO" '`dispositions=BLOCKING,DECISION,CORRECT_OR_JUSTIFY,FOLLOW_UP,INVALID`' 'review marker proves shared dispositions'
 assert_contains "$MISSING_ROLE_SCENARIO" '`range=BASE..HEAD`' 'review marker proves exact-range evidence'
 assert_contains "$MISSING_ROLE_SCENARIO" '`read-only=true`' 'review marker proves read-only isolation'
 assert_present "$READINESS" 'holistic readiness reviewer prompt exists'
@@ -198,7 +199,8 @@ assert_contains "$EXECUTING" 'ID | Disposition | Location | Proof | Candidate ca
 assert_contains "$EXECUTING" 'Spec compliance: `PASS` or `FAIL`' 'inline reviewer reports specification compliance'
 assert_contains "$EXECUTING" 'Change quality: `PASS` or `FAIL`' 'inline reviewer reports implementation quality'
 assert_contains "$EXECUTING" 'Evidence checked:' 'inline reviewer reports inspected evidence'
-assert_contains "$EXECUTING" 'Verdict: `READY` only when no `BLOCKING` or `DECISION` remains' 'inline reviewer uses the shared readiness rule'
+assert_contains "$EXECUTING" 'review-method.md' 'inline reviewer uses the shared readiness rule'
+assert_contains "$EXECUTING" 'CORRECT_OR_JUSTIFY' 'inline self-review resolves architectural findings'
 assert_contains "$EXECUTING" 'Finishing alone runs the complete repository suite' 'inline execution leaves complete verification to finishing'
 assert_contains "$EXECUTING" 'at most two correction plus re-review rounds' 'inline execution has the shared correction budget'
 assert_contains "$EXECUTING" 'stop before a third correction' 'inline execution trips the shared correction breaker'
@@ -237,10 +239,10 @@ assert_not_contains "$REQUESTING" 'HEAD~1' 'standalone review never guesses a on
 assert_contains "$REQUESTING" 'does not own SDD' 'standalone review relinquishes SDD ownership'
 assert_contains "$REQUESTING" 'fork_turns: "none"' 'standalone Codex reviewer gets fresh context'
 assert_contains "$REQUESTING" 'omit `agent_type`' 'standalone review has generic role fallback'
-assert_contains "$PUBLIC_REVIEWER" 'candidate causal' 'public reviewer requires causality for blockers'
+assert_contains "$REVIEW_METHOD" 'candidate causal connection' 'shared review method requires evidence of change causality'
 assert_contains "$PUBLIC_REVIEWER" 'Name the implied proposed change' 'review pressure is classified without relabeling approved behavior'
-for disposition in BLOCKING DECISION FOLLOW_UP INVALID; do
-  assert_contains "$PUBLIC_REVIEWER" "$disposition" "public reviewer defines $disposition"
+for disposition in BLOCKING DECISION CORRECT_OR_JUSTIFY FOLLOW_UP INVALID; do
+  assert_contains "$REVIEW_METHOD" "| \`$disposition\` |" "shared method defines $disposition"
 done
 assert_not_contains "$PUBLIC_REVIEWER" 'Critical \(Must Fix\)|Important \(Should Fix\)|Minor \(Nice to Have\)' 'public reviewer has no second severity ladder'
 assert_contains "$PROFILE_SELECTION" 'changed files or named risk' 'profile selection is evidence-triggered'
@@ -263,9 +265,8 @@ assert_not_contains "$JAVA_PROFILE" 'Treat as Important' 'Java profile does not 
 assert_contains "$JAVA_PROFILE" 'shared dispositions' 'Java profile remains subordinate to shared dispositions'
 assert_contains "$RECEIVING" 'human, forge, or out-of-band' 'receiving review handles only external feedback'
 assert_contains "$RECEIVING" 'Verify each finding before action' 'external feedback is verified before mutation'
-for disposition in BLOCKING DECISION FOLLOW_UP INVALID; do
-  assert_contains "$RECEIVING" "\`$disposition\`" "receiving review defines $disposition"
-done
+assert_contains "$RECEIVING" 'review-method.md' 'receiving review classifies verified evidence with the shared method'
+assert_contains "$RECEIVING" 'CORRECT_OR_JUSTIFY' 'receiving review handles architectural findings'
 assert_contains "$RECEIVING" 'does not own SDD' 'receiving review relinquishes SDD ownership'
 assert_not_contains "$RECEIVING" 'From Subagent Reviews|subagent-driven-development' 'receiving review excludes internal SDD findings'
 
@@ -278,7 +279,11 @@ assert_contains "$FINISHING" 'producer-return.md' 'finishing persists its return
 assert_contains "$FINISHING" 'failed Implementation HEAD' 'finishing return evidence identifies the failed revision'
 assert_contains "$FINISHING" 'Malformed or unreachable handoffs stop without a producer-return marker.' 'unidentifiable handoffs do not fabricate return identity'
 assert_contains "$FINISHING" 'Final-evidence correction count' 'finishing validates the explicit correction count'
+assert_contains "$FINISHING" 'review-method.md' 'finishing validates the producer result against the shared code-review method'
+assert_contains "$FINISHING" 'CORRECT_OR_JUSTIFY' 'an open architectural finding cannot pass finishing'
 assert_contains "$REPORT_CONTRACT" 'Only a validated, identity-bearing handoff can produce this marker.' 'shared return schema excludes unidentifiable handoffs'
+assert_contains "$REPORT_CONTRACT" 'from an independent review' 'the handoff distinguishes retained independent findings from direct self-review'
+assert_contains "$REVIEW_METHOD" 'self-review in direct execution without agent tools' 'direct self-review can justify its own finding when independence was unavailable'
 assert_contains "$FINISHING" 'docs/superpowers/execution-reports/<plan-basename>-<short-implementation-head>.md' 'durable report path is implementation-head suffixed'
 assert_contains "$FINISHING" 'git add -- "$REPORT_DEST"' 'only the completed report is staged'
 assert_contains "$FINISHING" 'git diff --name-only "$IMPLEMENTATION_HEAD..HEAD"' 'report range is checked against implementation head'

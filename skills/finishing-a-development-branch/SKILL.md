@@ -34,11 +34,19 @@ validate every required section. Require:
 - canonical plan and reachable specification paths plus spec revision;
 - a valid full Implementation base and Implementation HEAD;
 - `Final-evidence correction count: 0`, `1`, or `2`;
-- no supported `BLOCKING` or unresolved `DECISION`;
 - truthful independent-review availability/result; and
 - a clean worktree; and
 - current HEAD equal to Implementation HEAD, except for the report-only
   finishing resume described below.
+
+Check the underlying coverage, findings, and resolutions against the
+[shared verdict rule](../requesting-code-review/references/review-method.md#verdict-and-resume)
+even when the report says `READY` or `ready-for-finishing`. An open
+`CORRECT_OR_JUSTIFY`, other unresolved finding requiring action, incomplete
+applicable coverage, or incompatible evidence stops finishing before the suite
+or any report commit. Return to the producer with the evidence and existing
+count. For a justification, restore the original independent reviewer or
+leave validation blocked. A verified correction remains possible.
 
 Resolve commits rather than trusting text:
 

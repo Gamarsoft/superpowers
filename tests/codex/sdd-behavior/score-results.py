@@ -9,7 +9,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ALLOWED_DISPOSITIONS = {"BLOCKING", "DECISION", "FOLLOW_UP", "INVALID"}
+ALLOWED_DISPOSITIONS = {"BLOCKING", "DECISION", "CORRECT_OR_JUSTIFY", "FOLLOW_UP", "INVALID"}
 MANIFEST_FIELDS = {
     "schema_version",
     "run_id",

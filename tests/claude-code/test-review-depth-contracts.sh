@@ -28,6 +28,10 @@ for name in ('requesting-code-review/code-reviewer.md',
     assert 'review-method.md' in text, f'{name} bypasses shared method'
     assert 'profile-selection.md' in text, f'{name} bypasses profile selection'
     assert 'coverage' in text.lower(), f'{name} omits coverage output'
+    assert all(f'| `{value}` |' not in text for value in ('CORRECT_OR_JUSTIFY', 'BLOCKING')), (
+        f'{name} duplicates the shared taxonomy'
+    )
+assert '| `CORRECT_OR_JUSTIFY` |' in method, 'shared method lacks architectural findings'
 for name in ('requesting-code-review/SKILL.md', 'subagent-driven-development/SKILL.md'):
     text = (root / name).read_text()
     assert 'profile-selection.md' in text, f'{name} bypasses profile selection'

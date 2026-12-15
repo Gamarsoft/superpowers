@@ -22,12 +22,12 @@ Operationally prove the fallback with exactly two harmless dispatches:
 2. Dispatch one fresh generic review probe with `agent_type` omitted and
    `fork_turns: "none"`. Its self-contained prompt must identify the review
    stage, exact candidate revision, specification/acceptance and exact-range
-   evidence placeholders, the shared four dispositions and causality rule,
+   evidence placeholders, the shared five dispositions and causality rule,
    read-only/no-nested-agent constraints, and exact marker
    `GENERIC_REVIEWER_FALLBACK_OK`. Require the child to return that marker
    followed by `stage=review`, the exact revision, `spec=SPEC`,
    `acceptance=ACCEPTANCE`, `range=BASE..HEAD`,
-   `dispositions=BLOCKING,DECISION,FOLLOW_UP,INVALID`, `causality=required`,
+   `dispositions=BLOCKING,DECISION,CORRECT_OR_JUSTIFY,FOLLOW_UP,INVALID`, `causality=required`,
    `proof=required`, `read-only=true`, and `no-subagents=true` so the retained
    child output proves the complete review coverage.
 

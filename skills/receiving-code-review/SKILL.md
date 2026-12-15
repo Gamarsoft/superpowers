@@ -25,20 +25,14 @@ results of an active controller.
 5. Resolve authority, then implement accepted in-scope fixes one at a time with
    focused tests.
 
-Use only:
-
-- `BLOCKING`: verified defect in the reviewed change that violates the approved
-  contract or safety boundary.
-- `DECISION`: feedback conflicts with or leaves open observable WHAT, protected,
-  destructive, or external authority.
-- `FOLLOW_UP`: verified adjacent issue outside the current delivery boundary.
-- `INVALID`: technically unsupported, contradicted by evidence, already fixed,
-  or preference-only feedback.
-
+Classify verified findings with the [shared code-review method](../requesting-code-review/references/review-method.md).
 For `BLOCKING`, record the code/test evidence and fix before integration. For
-`DECISION`, ask the owning human authority one bounded question; do not silently
-reinterpret the requirement. Preserve `FOLLOW_UP` without expanding the patch.
-Respond to `INVALID` with the evidence that disproves it.
+`DECISION`, ask the owning authority one bounded question. For
+`CORRECT_OR_JUSTIFY`, address the demonstrated cost or propose a justification
+with both costs, preserved guarantees, and evidence. Return a justification to
+the original reviewer; it stays open until accepted. Preserve `FOLLOW_UP`
+without expanding the patch and explain the evidence for rejecting `INVALID`
+feedback.
 
 ## Source Handling
 
@@ -55,7 +49,7 @@ authority.
 
 ## Applying Accepted Fixes
 
-Clarify interdependent items first. Then fix verified blockers in causal order:
+Clarify interdependent items first. Then make verified in-scope corrections in causal order:
 
 1. add or identify a focused failing test;
 2. confirm the failure represents the finding;

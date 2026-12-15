@@ -1,7 +1,7 @@
 # Shared review method
 
-SDD and standalone review use this method inside their existing review gate.
-Review depth comes from inspecting behavior and evidence, not adding reviewers.
+Use this contract for code reviews within the calling workflow. Specification
+and plan-readiness reviews have their own dispositions.
 
 ## Inspect the change
 
@@ -33,7 +33,7 @@ code-only checks N/A with a concrete reason.
 | Boundary conditions | Inspect empty, missing, zero, limit, duplicate, and malformed inputs relevant to the contract. Check identity, isolation, and shared state when present. |
 | Compatibility and integration | Trace affected callers and consumers, data shapes, defaults, configuration, and deployment assumptions. Check ordering, retries, concurrency, or migrations when changed behavior depends on them. |
 | Test adequacy | Read assertions, fixtures, and mocks for changed behavior. Identify a plausible regression the tests would catch and a relevant failure or boundary they exercise. Check required TDD and integration evidence; a passing command alone does not prove coverage. |
-| Maintainability | Inspect responsibility boundaries, duplication of rules, hidden coupling, and misleading abstractions in changed code. Explain a concrete consequence for a finding; size, style, or personal design preference alone is insufficient. |
+| Maintainability | Inspect responsibility boundaries, duplicated rules, hidden coupling, and misleading abstractions. Check the implementer's required post-GREEN observation against the code, including the decision to keep it. If required but missing, vague, or contradicted, mark NOT CHECKED and request specific evidence from the implementer. |
 
 Use specialist checklists to deepen applicable areas. Their smell lists are
 questions to investigate, not automatic defects or new requirements. Missing
@@ -52,13 +52,56 @@ artifact and explains what was established. A checklist path alone is not
 coverage. N/A explains why the area does not apply. NOT CHECKED names missing
 access or evidence and its impact; never disguise it as PASS or N/A.
 
-A READY review requires complete applicable coverage and no supported BLOCKING
-or unresolved DECISION. If required inspection is incomplete, return NOT READY
-with the missing evidence, even if no code defect has been proved. Missing
-review evidence is not automatically a product defect or a human decision.
+## Findings
 
-Use the calling prompt's four finding dispositions. Empty findings are valid;
-write `none` rather than inventing INVALID or FOLLOW_UP rows to fill a table.
+Use these dispositions and keep each finding's ID. Give a location, proof,
+candidate causal connection, concrete consequence and smallest required
+resolution for findings that require action. Preserve follow-ups and rejected
+findings with their reasons. When empty, write `none`.
+
+| Disposition | Meaning |
+| --- | --- |
+| `BLOCKING` | Proved defect caused by the change that threatens a contract or guarantee. Correct and verify it. |
+| `DECISION` | Observable WHAT or protected, destructive, or external authority outside the controller's delegation. Obtain the decision. |
+| `CORRECT_OR_JUSTIFY` | A weakness introduced or worsened by this change, with localized proof, a concrete consequence and a causal link. Correct it, justify it, or do both. |
+| `FOLLOW_UP` | Unchanged debt or an adjacent improvement outside this delivery. Preserve it without expanding scope. |
+| `INVALID` | Unsupported, contradicted, already covered, or preference only. Record why. |
+
+For a shared rule, trace the changes that would need to stay in sync. Adding
+another copy of a policy that must change together increases that cost even
+when all copies behave correctly today. Resemblance alone proves nothing.
+A broken guarantee is `BLOCKING`. Missing evidence is incomplete coverage.
+
+## Justification
+
+Require a verified constraint, a realistic alternative, the cost of retaining
+the design and of changing it, guarantees preserved, and supporting evidence.
+Apply this also to any weakness left by a partial correction. Passing tests
+or the cost of revalidating callers alone cannot justify retention.
+
+For an independent finding, only its original reviewer can accept its
+justification. They may accept it, reject it with a specific reason, or withdraw
+an unsupported finding. If unreachable, keep it open unless a correction is
+verified. For a finding from self-review in direct execution without agent tools,
+the controller assesses their own justification on the same evidence and records
+independent review as `NOT RUN`. That assessment cannot replace required review.
+
+Attach the outcome, evidence, valid scope and reason to reopen to the finding.
+A factual clarification without code change uses no correction turn. Repeating
+a rejected justification does not extend the exchange.
+
+## Verdict and resume
+
+Return `READY` only with complete applicable coverage and no unresolved
+`BLOCKING`, `DECISION`, or `CORRECT_OR_JUSTIFY`. Otherwise return
+`NOT READY` with the outstanding finding or evidence. The same condition
+gates handoff even if a report claims readiness.
+
+On resume, use the recorded rules revision or explicitly reconcile versions,
+findings, coverage and counters. Stop a handoff if rules are incompatible or
+a disposition is unknown. A rollback preserves open findings. Read older
+reviews under their original contract without reclassifying their findings or
+retroactively requiring new evidence.
 
 ## Correction and final review scope
 

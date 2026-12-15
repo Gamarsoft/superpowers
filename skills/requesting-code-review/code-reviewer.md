@@ -25,7 +25,7 @@ Read `{SUPERPOWERS_DIR}/skills/requesting-code-review/references/review-method.m
 and `profile-selection.md` beside it. Apply their baseline and selection rules
 to the actual diff. {SELECTED_PROFILES} records the controller's selections and
 predicates; add any omitted applicable profile in this review. A profile cannot
-enlarge approved scope or override the dispositions below.
+enlarge approved scope or override the shared dispositions.
 
 ## Review method
 
@@ -34,22 +34,10 @@ tests, TDD evidence when required, and maintainability of changed code. Verify
 factual claims about external versions or systems with an authoritative tool
 before asserting them.
 
-Do not re-review unrelated unchanged code. Do not invent performance,
-hardening, refactoring, or stack requirements. A finding that blocks this range
-must include proof, a file:line or artifact location, a candidate causal
-connection to changed work, a concrete contract/safety/downstream failure, and
-the smallest required resolution stated as WHAT.
-
-Use only:
-
-- `BLOCKING` — proved, causally connected defect that can violate the approved
-  contract or downstream safety.
-- `DECISION` — unresolved observable WHAT or protected, destructive, or
-  external authority.
-- `FOLLOW_UP` — real adjacent issue, pre-existing defect, or out-of-bound
-  improvement without blocking causality.
-- `INVALID` — unsupported, contradicted, already covered, HOW-only, or a style
-  preference with no concrete failure.
+Apply the shared dispositions and verdict. Give proof, location, a candidate
+causal connection and a concrete consequence. If the caller returns a
+justification to this review, apply the shared justification rule and update
+the finding and verdict on the evidence. Stay read-only.
 
 When review pressure presents approved current behavior as an issue, classify
 the implied proposal rather than relabeling the approved behavior as defective.
@@ -70,7 +58,5 @@ Then return:
 - Change quality: PASS or FAIL
 - Evidence checked: exact commands and artifacts, distinguishing reported from observed
 - Uncompleted inspection: missing evidence or none
-- Verdict: READY only with complete applicable coverage and no BLOCKING or DECISION; otherwise NOT READY
-
-Preserve supported FOLLOW_UP and INVALID rows even when READY; write none when empty.
+- Verdict under the shared method
 ```

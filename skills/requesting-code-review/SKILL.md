@@ -37,9 +37,7 @@ Select only profiles justified by the changed files or named risk. Record each s
 the prompt. The default review is stack-neutral; an unselected profile is not a
 silent mandatory checklist.
 
-Profiles deepen inspection but remain subordinate to approved scope and the
-four finding dispositions. They cannot create requirements or turn adjacent
-improvements into blockers.
+Profiles deepen inspection within approved scope and the shared dispositions.
 
 ## Dispatch
 
@@ -66,22 +64,15 @@ Other harnesses use one fresh read-only reviewer with the same prompt.
 
 ## Consume the Result
 
-Require the shared method's coverage table with evidence, followed by one findings
-table using `BLOCKING`, `DECISION`, `FOLLOW_UP`, and `INVALID`, plus
-a `READY` or `NOT READY` verdict.
+Require the shared method's coverage, findings, and verdict. Stay read-only.
+Complete applicable `NOT CHECKED` inspection with the same reviewer. An open
+`CORRECT_OR_JUSTIFY` returns `NOT READY`. The same reviewer can accept a
+justification and update the verdict after checking the evidence. If unavailable,
+keep the finding open and report blocked validation.
 
-- Any applicable `NOT CHECKED` coverage requires `NOT READY`. Complete the
-  missing inspection with the same reviewer before accepting the review. This
-  is review completion, not a code correction round or a new gate.
-- A supported `BLOCKING` defect must be fixed before integration.
-- A `DECISION` returns to the authority for observable WHAT, protected,
-  destructive, or external action.
-- A `FOLLOW_UP` is preserved outside the current delivery boundary.
-- An `INVALID` finding keeps the reason and evidence for rejection.
-
-The calling workflow owns fixes and may request a new review over a newly
-recorded range. Do not invoke `receiving-code-review` for this internal result,
-and do not start an open-ended reviewer/fixer loop.
+The calling workflow owns fixes and may request a scoped review of a verified
+correction over its recorded range. Do not invoke `receiving-code-review` for
+this internal result or start an open-ended reviewer/fixer loop.
 
 ## Use Cases
 

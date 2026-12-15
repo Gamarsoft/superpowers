@@ -67,11 +67,17 @@ Result: READY | NOT RUN
 Evidence: <reviewed range and verdict, or why no independent reviewer existed>
 ```
 
-For SDD, independent review evidence also includes the coverage report path and
-reviewed range; SDD requires complete applicable coverage before recording READY.
-`READY` requires no supported `BLOCKING` or unresolved `DECISION`. `NOT RUN` is
-valid only for the honest no-subagent fallback; never describe controller
-self-review as independent review.
+In the existing sections, reference the ledger's review rules revision,
+coverage and reviewed range, and any finding resolutions. For a retained
+`CORRECT_OR_JUSTIFY` finding from an independent review, link the original
+reviewer, their acceptance and its validity. Apply the
+[shared verdict rule](../../requesting-code-review/references/review-method.md#verdict-and-resume)
+before writing the handoff. For direct execution without agent tools, report
+`NOT RUN` and reference the controller's evidence and resolution for any
+self-review finding. This cannot replace required independent review.
+
+Keep historical reports readable under their original contract. Do not infer a
+new inspection from a legacy verdict or add retrospective evidence requirements.
 
 Use `Remaining risks` or `Follow-ups` for a concrete question that still needs
 human judgment: the residual uncertainty, relevant technical coverage and any

@@ -128,6 +128,9 @@ not completed work—stop and restore or reconcile the intended history rather
 than duplicating it. A malformed identity or missing commit blocks resume
 rather than guessing.
 
+Record the code-review rules revision with the review evidence. On resume,
+use the [shared review method's compatibility rules](../requesting-code-review/references/review-method.md#verdict-and-resume).
+
 For a legacy ledger without a plan revision, verify the current plan against
 the recorded spec, briefs and decisions before recording its revision.
 
@@ -146,10 +149,10 @@ revised brief and confirming a sole writer. Carry on with independent work.
 | unit `correction-1` | First reconcile the report and commits; if the correction is complete, continue its pending re-review, otherwise resume only the original implementer |
 | unit `correction-2` | First reconcile the report and commits; if the rescue is complete, continue its pending re-review, otherwise resume only the recorded deep rescue |
 | `final-review` | Recreate the cumulative package and continue the final review or its recorded correction round |
-| `ready-for-finishing` | If no matching `producer-return.md` exists, require a clean worktree, revalidate current HEAD against the report, and invoke finishing. If a matching return exists, archive the old handoff, invalidate the old handoff, preserve the final-review correction count, and resume the recorded final correction instead of invoking finishing again |
+| `ready-for-finishing` | For a matching `producer-return.md`, follow the return rules below to archive and invalidate the old handoff. Otherwise require a clean worktree and revalidate current HEAD and verdict against the report and ledger before invoking finishing. On a verdict or evidence conflict, invalidate the handoff and resume the affected final review with the same reviewer under the existing count. |
 
-Record the current unit, agent identity, BASE, HEAD, report path, open findings,
-and correction round before every wait so each resume action is deterministic.
+Record the current unit, agent and reviewer identities, BASE, HEAD, report
+path, open findings, and correction round before every wait.
 
 Finishing writes `<workspace>/producer-return.md` when a stale handoff or the
 complete suite returns ownership. Match it by failed Implementation HEAD. Before
@@ -320,29 +323,29 @@ Persist coverage and the reviewed range with the findings in the ledger.
 
 ### 5. Dispose every finding
 
-Use only these labels:
+Apply the shared review method's dispositions to each finding. Correct
+`BLOCKING` defects and ask the owning authority once for an unresolved
+`DECISION`. Keep `FOLLOW_UP` out of the patch and preserve the reason for
+`INVALID` findings.
 
-| Disposition | Controller action |
-| --- | --- |
-| `BLOCKING` | Correct a proved defect that can violate the approved contract or downstream safety and has a candidate causal connection to changed work |
-| `DECISION` | Ask once for unresolved observable WHAT, protected, destructive, or external authority; update the contract before correction |
-| `FOLLOW_UP` | Preserve a real adjacent issue, pre-existing defect, or out-of-bound improvement without enlarging this unit |
-| `INVALID` | Record why an unsupported, contradicted, already-covered, HOW-only, or preference finding does not apply |
+For `CORRECT_OR_JUSTIFY`, identify the owners and affected units, including
+earlier accepted work. Use the existing reassignment rules where needed. Seek a
+verified correction, a justification under the shared method, or both. Send
+the justification to the same independent reviewer; preserve their reason
+for accepting, rejecting, or withdrawing the finding. Record the finding ID,
+resolution, applicable range or assumptions, and when to reopen it. If the
+reviewer is unavailable, restore the exchange or report blocked validation.
+A verified correction remains possible; another reviewer cannot accept the
+justification. Never substitute self-review for required SDD review.
 
-Every `BLOCKING` or `DECISION` entry needs proof, location, candidate causal
-connection, concrete failure, and required resolution. A real adjacent defect
-without that connection is `FOLLOW_UP`, not a blocker. Scope suggestions such
-as optimizing a bounded ten-item scan or imposing a new ASCII-only policy stay
-`FOLLOW_UP` unless the approved specification makes them requirements.
-
-Record all four dispositions continuously; do not wait for an end-of-run rollup.
-Do not dispatch a second reviewer to seek a different answer.
+A factual clarification without code changes consumes no correction round.
+After a reasoned rejection, compare evidence, correct within authority or
+escalate the significant trade-off. Repeating the justification does not
+extend the loop.
 
 ### 6. Correct at most twice
 
-Only when the review is `READY`, applicable coverage is complete, and no
-supported `BLOCKING` or unresolved `DECISION` remains, mark the unit complete
-and continue.
+Mark the unit complete only on `READY` under the shared verdict rule.
 
 - Round one returns to the original implementer with the exact findings. Record
   the fix base first. The implementer appends correction evidence to the
@@ -357,12 +360,9 @@ and continue.
   human the open finding, proof, both attempted fixes, tests, and architectural
   conflict. Do not start another implementation or review lane.
 
-Use `re-review-prompt.md` for both scoped re-reviews. A new defect introduced by
-the fix may be `BLOCKING` when it meets the same proof/causality rule; unrelated
-observations become `FOLLOW_UP` and cannot extend the correction loop. Pass the
-applicable profiles from the initial review and re-evaluate selection for
-fix-introduced behavior. Require coverage scoped to the findings and fix,
-including earlier usages directly affected by a recorded reassignment.
+Use `re-review-prompt.md` for both scoped re-reviews. Pass the initial profiles
+and check those triggered by the fix. Include earlier usages directly affected
+by a recorded reassignment. Unrelated observations stay `FOLLOW_UP`.
 
 ## Final Integration Review
 
@@ -388,8 +388,9 @@ that later changes have not invalidated cited unit evidence. It does not redo
 every task review or run the complete repository suite. Final-review corrections
 use `re-review-prompt.md`, the same two-round breaker, and shared dispositions.
 
-When the final review is `READY`, require a clean worktree, revalidate current HEAD
-equals the reviewer's recorded HEAD, and only then record the exact
+Apply the same finding resolution and verdict rules at the final gate. When the
+final review is `READY` under those rules, require a clean worktree, revalidate
+current HEAD equals the reviewer's recorded HEAD, and only then record the exact
 implementation HEAD in the ledger. Read
 `references/execution-report.md` completely and write
 `<workspace>/execution-report.md` to that shared schema. Include completed

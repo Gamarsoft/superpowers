@@ -64,7 +64,8 @@ For significant revisions, apply the
 Record the current plan revision, affected ownership and checks in the existing
 ledger. On resume, reconcile the mandate, report, commits and worktree. Preserve
 findings and correction counts, reuse valid evidence, replay invalidated checks,
-and invalidate stale handoffs.
+and invalidate stale handoffs. Record the code-review rules revision and apply
+the [shared compatibility rules](../requesting-code-review/references/review-method.md#verdict-and-resume).
 
 For each task in dependency order:
 
@@ -78,26 +79,25 @@ For each task in dependency order:
    or on evidence of a shared rule, competing owner, or bypassed decision,
    check the precise usages and decision in this self-review. Keep the task
    range distinct from earlier context and reference still-valid evidence.
-5. Dispose findings with the shared labels below, update the plan-scoped ledger,
+5. Resolve findings under the shared review method, update the plan-scoped ledger,
    and commit the coherent task result. Record the exact commit and evidence.
 
 The ledger records a correction count for the current task or final-evidence
-gate. A supported blocker or failed focused verification gets at most two correction plus re-review rounds: correct with focused RED/GREEN evidence, then
-self-review the affected contract (or use the selected final reviewer below).
+gate. An unresolved finding requiring correction or a failed focused
+verification gets at most two correction plus re-review rounds: correct with
+focused RED/GREEN evidence, then self-review the affected contract (or use the
+selected final reviewer below).
 If it survives round two, stop before a third correction and report the
 architectural conflict. Starting another task or renaming the gate does not
 reset this budget.
 
-Use only:
-
-- `BLOCKING`: proved, causally connected contract or downstream-safety defect;
-  fix locally with focused RED/GREEN evidence before continuing.
-- `DECISION`: unresolved observable WHAT or protected, destructive, or external
-  authority; ask one bounded question and update the contract before continuing.
-- `FOLLOW_UP`: real adjacent issue or out-of-bound improvement; record without
-  enlarging the task.
-- `INVALID`: unsupported, contradicted, already-covered, HOW-only, or preference
-  finding; record why it does not apply.
+Read the [shared code-review method](../requesting-code-review/references/review-method.md)
+for self-review. Correct proved defects and obtain any protected decision
+before continuing. For `CORRECT_OR_JUSTIFY`, test the weakness against a
+realistic alternative and both costs, verify the preserved guarantees, and
+record your evidence-based resolution and when to revisit it. When working
+without an independent reviewer, explicitly attribute that assessment to
+yourself. It cannot close a finding that requires independent acceptance.
 
 Stop for a repeated verification failure according to that correction budget.
 Also stop when a blocker needs unavailable context or a proposed fix would
@@ -135,11 +135,11 @@ plan-scoped workspace changes. Populate it with:
 - the plan-scoped ledger, task evidence, controller rulings and dispositions,
   accepted deviations, and selected risk profiles;
 - focused and integration evidence; and
-- the shared `BLOCKING`, `DECISION`, `FOLLOW_UP`, and `INVALID` definitions,
-  proof and candidate causal connection requirements, and the
-  exact verdict/report contract.
+- an absolute path and direction to read the shared `review-method.md`, including
+  its proof, candidate causal connection, coverage, disposition and verdict
+  requirements, plus the exact verdict/report contract below.
 
-The exact verdict/report contract is one compact table:
+Return the shared coverage table, then one findings table:
 
 `ID | Disposition | Location | Proof | Candidate causal connection | Concrete failure | Required resolution`
 
@@ -148,15 +148,17 @@ Then require:
 - Spec compliance: `PASS` or `FAIL`
 - Change quality: `PASS` or `FAIL`
 - Evidence checked: exact commands and artifacts
-- Verdict: `READY` only when no `BLOCKING` or `DECISION` remains; otherwise
-  `NOT READY`
+- Verdict under the shared method
 
 Require `FOLLOW_UP` and `INVALID` rows even when the verdict is `READY`.
 
 The reviewer checks whole-feature acceptance and cross-task contracts without
-running the complete repository suite. The controller owns fixes; use the same
-reviewer for a scoped re-review, and stop on a repeated verification failure.
-Do not add task or checkpoint review gates.
+running the complete repository suite. The controller owns fixes and uses the
+scope and budget above for re-review. Resume the original reviewer for any
+justification or incomplete coverage under the shared method. If unavailable,
+keep the justification open and report blocked validation unless a correction
+is independently verified. Do not downgrade a required review to `NOT RUN`
+or add task or checkpoint review gates.
 
 On resume, inspect `<workspace>/producer-return.md` before trusting an existing
 `ready-for-finishing` report. When the marker matches that report's failed
@@ -177,7 +179,9 @@ Evidence: The harness exposed no fresh reviewer; controller self-review is not i
 
 ## Write the Handoff
 
-Require a clean worktree after the final implementation commit. Resolve current
+Require complete applicable coverage and no unresolved finding requiring action.
+When independent review was required, require its `READY` verdict under the shared
+method. Require a clean worktree after the final implementation commit. Resolve current
 HEAD again and write the plan-scoped `execution-report.md` using the shared
 contract. It must name the plan/spec identity, completed tasks, focused and
 integration evidence, controller rulings, deviations, follow-ups, remaining
