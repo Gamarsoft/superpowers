@@ -30,7 +30,9 @@ Choose reversible implementation details autonomously. Record each material HOW
 ruling, why it preserves the contract, and its cost if wrong. Do not silently
 change public behavior, an interface, acceptance criteria, money,
 authorization/security/privacy policy, destructive behavior, or an external
-action. Stop with `NEEDS_DECISION` when those are genuinely unresolved.
+action. Stop with `NEEDS_DECISION` when those are genuinely unresolved. Ask
+once for each unresolved rule. Omit hypothetical exceptions and examples the
+answer would settle.
 
 Do not broaden scope for adjacent cleanup, optimization, or hardening. Record a
 real adjacent issue as a follow-up in the report.
@@ -39,13 +41,20 @@ real adjacent issue as a follow-up in the report.
 
 For every changed behavior:
 
-1. Write or identify the smallest focused test that proves the criterion.
+1. Tie the behavior to an approved requirement or applicable existing guarantee.
+   Write or identify the smallest focused test that proves it.
 2. Run it before implementation and preserve the expected RED output.
 3. Make the minimum contract-preserving change.
 4. Run the focused test for GREEN.
-5. Run only the integration lane assigned in the brief.
-6. Self-review scope, contracts, errors, and evidence.
-7. Commit the coherent unit.
+5. After each GREEN, inspect the changed structure before starting the next test.
+   Check where the rule belongs, whether similar code must evolve together, and
+   whether each new path has a current purpose. Keep a simple structure. If a
+   concrete simplification fits the mandate and preserves the guarantees, make
+   it and re-run affected tests. If the decision exceeds the mandate, report
+   the consequence and affected uses to the controller.
+6. Run only the integration lane assigned in the brief on the final state.
+7. Self-review scope, contracts, errors, and evidence.
+8. Commit the coherent unit.
 
 Finishing alone owns the complete repository suite. Do not run it here. Do not
 rewrite unrelated files, amend another agent's commits, or clean the SDD
@@ -65,7 +74,8 @@ Write [REPORT_FILE] before responding. Include:
 - implementation summary;
 - RED command, expected failure, and relevant output;
 - GREEN and assigned integration commands/results;
-- self-review result;
+- self-review result with a verifiable post-GREEN decision for the unit,
+  citing concrete uses or the simplifying diff and affected checks;
 - reversible HOW rulings and cost if wrong;
 - deviations from the planned HOW that preserve WHAT;
 - follow-ups outside this unit; and
