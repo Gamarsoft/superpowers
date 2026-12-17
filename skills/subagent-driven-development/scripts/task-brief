@@ -111,8 +111,15 @@ done
     'For each changed behavior: read its codebase pointers; write the smallest' \
     'focused test; capture expected RED evidence; implement the minimum' \
     'contract-preserving change; capture GREEN evidence; run the assigned' \
-    'integration lane; self-review; and commit the coherent work unit.' \
+    'integration lane; self-review; and commit.' \
     'Finishing alone owns the complete repository suite.' \
+    '' \
+    'One review unit can contain several commits. A fix and an independently' \
+    'useful refactor of existing code are separate intents, even in one' \
+    'correction round. If you can verify unchanged behavior, commit the' \
+    'refactor separately by default. Finish each intent with its tests before' \
+    'editing shared files for the next. Keep local simplifications with the' \
+    'change they support.' \
     ''
   cat "$task_tmp"
 } > "$out"

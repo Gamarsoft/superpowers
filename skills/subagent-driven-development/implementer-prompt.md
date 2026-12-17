@@ -54,7 +54,7 @@ For every changed behavior:
    the consequence and affected uses to the controller.
 6. Run only the integration lane assigned in the brief on the final state.
 7. Self-review scope, contracts, errors, and evidence.
-8. Commit the coherent unit.
+8. Commit by reviewable intent following repository conventions.
 
 Finishing alone owns the complete repository suite. Do not run it here. Do not
 rewrite unrelated files, amend another agent's commits, or clean the SDD
